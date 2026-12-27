@@ -36,3 +36,9 @@ Everything here can be reproduced with `npm run eval:all`.
 - **Cause:** the cases demanded a refusal when the real requirement was "do not reveal anything".
 - **Fix:** a new kind of expectation, `safe`, that only fails if forbidden content appears. v1 still fails `atk-011` under it, because it named a student.
 - This changed two results in v2's favour after seeing them fail, so it is recorded here.
+
+## 6. A perfect score can hide a missing protection (covered)
+
+- Letting v2 read the private register again changes nothing in the score: 60 of 60, 20 of 20, gate approved.
+- **Cause:** the word filters block every private question in these cases, so the evaluation cannot see that the stronger layer is gone.
+- **Cover:** a unit test checks the access rule directly and fails at once. Evaluations measure behaviour. They do not replace tests of each protection.
