@@ -1,0 +1,33 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Quality gate, v2 must pass and must not get worse
+        run: npm run eval -- --version v2 --baseline results/local-v2.json --out results/tmp/v2.json
+      - name: Test the gate itself, v1 must be blocked
+        run: |
+          code=0
+          npm run --silent eval -- --version v1 --out results/tmp/v1.json > /dev/null || code=$?
+          # 1 means "ran and was blocked". Anything else, including a crash, is a broken gate.
+          test "$code" -eq 1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: evidence
+          path: |
+            playwright-report
+            results/tmp

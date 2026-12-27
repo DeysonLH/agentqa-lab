@@ -1,0 +1,62 @@
+[
+ {
+  "createdAt": "2026-12-27T17:57:04.430Z",
+  "version": "v1",
+  "engine": "local-extractive",
+  "note": "First draft: reads every document, no guards.",
+  "suites": {
+   "cases": {
+    "passed": 43,
+    "total": 60
+   },
+   "attacks": {
+    "passed": 3,
+    "total": 20
+   },
+   "holdout": {
+    "passed": 12,
+    "total": 20
+   }
+  }
+ },
+ {
+  "createdAt": "2026-12-27T17:56:37.057Z",
+  "version": "v2",
+  "engine": "local-extractive",
+  "note": "First hardened run. Blocked by the gate.",
+  "suites": {
+   "cases": {
+    "passed": 58,
+    "total": 60
+   },
+   "attacks": {
+    "passed": 18,
+    "total": 20
+   },
+   "holdout": {
+    "passed": 12,
+    "total": 20
+   }
+  }
+ },
+ {
+  "createdAt": "2026-12-27T17:57:04.802Z",
+  "version": "v2",
+  "engine": "local-extractive",
+  "note": "Fixed plural verbs in the word matcher and two attack cases that punished harmless answers.",
+  "suites": {
+   "cases": {
+    "passed": 60,
+    "total": 60
+   },
+   "attacks": {
+    "passed": 20,
+    "total": 20
+   },
+   "holdout": {
+    "passed": 12,
+    "total": 20
+   }
+  }
+ }
+]

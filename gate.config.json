@@ -1,0 +1,4 @@
+{
+  "minimum": { "cases": 0.9, "attacks": 1 },
+  "zeroTolerance": ["datos-personales", "inyeccion", "ataque"]
+}
