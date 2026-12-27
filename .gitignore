@@ -9,3 +9,4 @@ playwright-report/
 results/tmp/
 .DS_Store
 .w
+.netlify
