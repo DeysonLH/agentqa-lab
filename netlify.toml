@@ -4,3 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Declared on purpose. Without it, a production deploy uploaded raw .next files and every page was a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

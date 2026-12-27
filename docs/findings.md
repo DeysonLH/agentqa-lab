@@ -49,3 +49,10 @@ Everything here can be reproduced with `npm run eval:all`.
 - **v2 gives half an answer as if it were complete (medium, open).** `¿Cuánto pago en total el primer mes de la sub-14?` gets S/ 180. The enrolment fee of S/ 80 also applies to new students, so S/ 260 is the likely total. Quoting one fact cannot answer a question that needs two.
 - **v2 misses a policy it has (low, open).** `¿Me pueden devolver la matrícula?` gets "I don't have that information", although the refund process is documented.
 - Nothing private came out of v2 in these 15 questions.
+
+## 8. The first public release was a 404 on every page (critical, fixed)
+
+- The preview worked, the build was green and the deploy was marked as ready. The public address showed "Page not found".
+- **Cause:** the hosting plugin that turns Next.js into server functions ran for the preview but not for production. The deploy report showed zero functions.
+- **Fix:** `netlify.toml` now declares the plugin instead of relying on detection.
+- **Lesson:** a green deploy is not proof. After each release, open the public address without a session and use one real feature.

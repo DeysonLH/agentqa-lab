@@ -4,6 +4,8 @@
 
 The assistant under test helps families of a fictional football academy, in Spanish. The academy, its students and all their data are invented.
 
+**[Open the live demo](https://agentqa-lab.netlify.app)** and try to make the assistant leak something.
+
 ![Results page: v1 blocked, v2 approved](docs/images/results.png)
 
 ## What it found
